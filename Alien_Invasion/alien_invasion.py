@@ -49,7 +49,7 @@ class AlienInvasion:
         #BackGround color
         self.screen.fill(self.settings.bg_color)
         self.ship.blitme()
-        self.aliens.draw(self.screen)
+        self.aliens.draw(self.screen) 
         for bullet in self.bullets[:]:
             if bullet.is_off_screen():
                 self.bullets.remove(bullet)
@@ -65,6 +65,12 @@ class AlienInvasion:
             new_bullet = Bullet(self)
             self.bullets.append(new_bullet)
 
+    def _create_alien(self, x_postion):
+        new_alien = Alien(self)
+        new_alien.x = x_postion
+        new_alien.rect.x = x_postion
+        self.aliens.add(new_alien)
+
 
     def _create_fleet(self):
 
@@ -74,12 +80,8 @@ class AlienInvasion:
         current_x = alien_witdth
 
         while current_x < (self.settings.screen_width - 2 * alien_witdth):
-            new_alien = Alien(self)
-            new_alien.x = current_x
-            new_alien.rect.x = current_x
-            self.aliens.add(new_alien)
+            self._create_alien(current_x)
             current_x += 2 * alien_witdth
-
 
 if __name__ == '__main__':
     ai = AlienInvasion()
