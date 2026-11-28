@@ -38,6 +38,7 @@ class AlienInvasion:
         while True:
             self.check_events._check_events()
             self.ship.update()
+            self._update_alien()
             for bullet in self.bullets:
                 bullet.update()
             self._update_screen()
@@ -58,6 +59,10 @@ class AlienInvasion:
 
         #Make the most recently drawn screen visible
         pygame.display.flip()
+
+
+    def _update_alien(self):
+        self.aliens.update()
 
 
     def fireBullet(self):
