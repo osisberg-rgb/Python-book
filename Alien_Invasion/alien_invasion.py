@@ -65,23 +65,29 @@ class AlienInvasion:
             new_bullet = Bullet(self)
             self.bullets.append(new_bullet)
 
-    def _create_alien(self, x_postion):
+    def _create_alien(self, x_postion, y_position):
         new_alien = Alien(self)
         new_alien.x = x_postion
         new_alien.rect.x = x_postion
+        new_alien.rect.y = y_position
         self.aliens.add(new_alien)
 
 
     def _create_fleet(self):
 
         alien = Alien(self)
-        alien_witdth = alien.rect.width
+        alien_witdth, alien_height = alien.rect.size
 
-        current_x = alien_witdth
 
-        while current_x < (self.settings.screen_width - 2 * alien_witdth):
-            self._create_alien(current_x)
-            current_x += 2 * alien_witdth
+
+        current_x, current_y = alien_witdth, alien_height
+        while current_y < (self.settings.screen_height - 3 * alien_height):
+            while current_x < (self.settings.screen_width - 2 * alien_witdth):
+                self._create_alien(current_x, current_y)
+                current_x += 2 * alien_witdth
+
+            current_x = alien_witdth
+            current_y += 2 * alien_height
 
 if __name__ == '__main__':
     ai = AlienInvasion()
