@@ -22,7 +22,7 @@ class AlienInvasion:
 
         self.ship = Ship(self)
 
-        self.bullets = []
+        self.bullets = pygame.sprite.Group()
 
         self.aliens = pygame.sprite.Group()
 
@@ -39,8 +39,7 @@ class AlienInvasion:
             self.check_events._check_events()
             self.ship.update()
             self._update_alien()
-            for bullet in self.bullets:
-                bullet.update()
+            self._update_bullet()
             self._update_screen()
             self.clock.tick(60)
 
@@ -51,7 +50,7 @@ class AlienInvasion:
         self.screen.fill(self.settings.bg_color)
         self.ship.blitme()
         self.aliens.draw(self.screen) 
-        for bullet in self.bullets[:]:
+        for bullet in self.bullets.sprites():
             if bullet.is_off_screen():
                 self.bullets.remove(bullet)
             else:
@@ -65,11 +64,17 @@ class AlienInvasion:
         self._check_fleet_edges()
         self.aliens.update()
 
+    def _update_bullet(self):
+        self.bullets.update()
+
+        collisions = pygame.sprite.groupcollide(
+            self.bullets, self.aliens, True, True
+        )
 
     def fireBullet(self):
         if len(self.bullets) < self.settings.bullets_allowed:
             new_bullet = Bullet(self)
-            self.bullets.append(new_bullet)
+            self.bullets.add(new_bullet)
 
     def _create_alien(self, x_postion, y_position):
         new_alien = Alien(self)
@@ -106,6 +111,8 @@ class AlienInvasion:
         for alien in self.aliens.sprites():
             alien.rect.y += self.settings.fleet_drop_speed
         self.settings.fleet_direction *= -1
+
+
 
 if __name__ == '__main__':
     ai = AlienInvasion()
