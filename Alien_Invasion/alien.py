@@ -19,19 +19,14 @@ class Alien(Sprite):
         self.settings = ai_game.settings
 
         self.x = float(self.rect.x)
+        self.y = float(self.rect.y)
+
+    def check_edges(self):
+        screen_rect = self.screen.get_rect()
+        return (self.rect.right >= screen_rect.right) or (self.rect.left <= 0)
 
 
     def update(self):
-        if self.go_right == True:
-            self.x += self.settings.alien_speed
-            self.rect.x = self.x
-            if self.rect.right >= self.settings.screen_width:
-                self.go_right = False
-                self.go_left = True
-
-        elif self.go_left == True:
-            self.x -= self.settings.alien_speed
-            self.rect.x = self.x
-            if self.rect.left <= 0:
-                self.go_right = True
-                self.go_left = False
+        self.x += self.settings.alien_speed * self.settings.fleet_direction
+        self.rect.x = self.x
+    

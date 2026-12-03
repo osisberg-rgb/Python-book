@@ -94,6 +94,13 @@ class AlienInvasion:
             current_x = alien_witdth
             current_y += 2 * alien_height
 
+
+    def _check_fleet_edges(self):
+        for alien in self.aliens.sprites():
+            if alien.check_edges():
+                self._change_fleet_direction()
+                break
+
 if __name__ == '__main__':
     ai = AlienInvasion()
     ai.run_game()
