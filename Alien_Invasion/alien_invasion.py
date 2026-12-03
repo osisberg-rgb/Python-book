@@ -71,6 +71,12 @@ class AlienInvasion:
             self.bullets, self.aliens, True, True
         )
 
+        if not self.aliens:
+            self.bullets.empty()
+            self.settings.alien_speed += 0.5
+            self._create_fleet()
+
+
     def fireBullet(self):
         if len(self.bullets) < self.settings.bullets_allowed:
             new_bullet = Bullet(self)
