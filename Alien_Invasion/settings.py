@@ -5,6 +5,10 @@ class Settings:
         self.screen_height = 800
         self.bg_color = ('black')
         self.ship_speed = 6
+        self.ship_limit = 3
+
+
+
         self.alien_speed = 1
         self.fleet_drop_speed = 10
         self.fleet_direction = 1

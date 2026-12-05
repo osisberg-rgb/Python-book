@@ -1,8 +1,9 @@
 import sys
 
 import pygame
-
+from time import sleep
 from settings import Settings
+from game_stats import GameStats
 from ship import Ship
 from check_event import CheckEvent
 from bullet import Bullet
@@ -18,6 +19,7 @@ class AlienInvasion:
         self.clock = pygame.time.Clock()
 
         self.settings = Settings()
+        self.stats = GameStats(self)
         self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height))
 
         self.ship = Ship(self)
@@ -65,7 +67,7 @@ class AlienInvasion:
         self.aliens.update()
 
         if pygame.sprite.spritecollideany(self.ship, self.aliens):
-            print("ship hit")
+            self._ship_hit()
 
     def _update_bullet(self):
         self.bullets.update()
@@ -121,6 +123,17 @@ class AlienInvasion:
             alien.rect.y += self.settings.fleet_drop_speed
         self.settings.fleet_direction *= -1
 
+
+    def _ship_hit(self):
+        self.stats.ships_left -= 1
+
+        self.bullets.empty()
+        self.aliens.empty()
+
+        self._create_fleet()
+        self.ship.center_ship()
+
+        sleep(0.5)
 
 
 if __name__ == '__main__':
