@@ -64,6 +64,9 @@ class AlienInvasion:
         self._check_fleet_edges()
         self.aliens.update()
 
+        if pygame.sprite.spritecollideany(self.ship, self.aliens):
+            print("ship hit")
+
     def _update_bullet(self):
         self.bullets.update()
 
