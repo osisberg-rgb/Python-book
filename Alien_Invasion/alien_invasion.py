@@ -125,7 +125,7 @@ class AlienInvasion:
 
 
     def _ship_hit(self):
-        self.stats.ships_left -= 1
+        self.stats.ship_left -= 1
 
         self.bullets.empty()
         self.aliens.empty()
@@ -134,6 +134,7 @@ class AlienInvasion:
         self.ship.center_ship()
 
         sleep(0.5)
+
 
 
 if __name__ == '__main__':
