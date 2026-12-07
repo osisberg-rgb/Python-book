@@ -21,7 +21,7 @@ class AlienInvasion:
         self.settings = Settings()
         self.stats = GameStats(self)
         self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height))
-        self.game_active = True
+        self.game_active = False
         self.ship = Ship(self)
 
         self.bullets = pygame.sprite.Group()
@@ -145,7 +145,6 @@ class AlienInvasion:
             sleep(0.5)
         else: 
             self.game_active = False
-            sys.exit()
 
 if __name__ == '__main__':
     ai = AlienInvasion()
