@@ -8,6 +8,7 @@ from ship import Ship
 from check_event import CheckEvent
 from bullet import Bullet
 from alien import Alien
+from button import Button
 
 
 
@@ -34,6 +35,8 @@ class AlienInvasion:
 
         pygame.display.set_caption("Alien invasion")
 
+        self.play_button = Button(self, "Play")
+
 
     def run_game(self):
         """Start the main loop for the game."""
@@ -53,6 +56,10 @@ class AlienInvasion:
         self.screen.fill(self.settings.bg_color)
         self.ship.blitme()
         self.aliens.draw(self.screen) 
+
+        if not self.game_active:
+            self.play_button.draw_button()
+
         for bullet in self.bullets.sprites():
             if bullet.is_off_screen():
                 self.bullets.remove(bullet)
