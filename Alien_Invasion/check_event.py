@@ -55,3 +55,10 @@ class CheckEvent:
             if event.key == pygame.K_DOWN:
                 self.ship.movement_down = False
 
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_pos = pygame.mouse.get_pos()
+            self._check_play_button(mouse_pos)
+
+    def _check_play_button(self, mouse_pos):
+        if self.ai_game.play_button.rect.collidepoint(mouse_pos):
+            self.ai_game.game_active = True
