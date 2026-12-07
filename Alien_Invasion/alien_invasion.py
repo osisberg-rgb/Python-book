@@ -21,7 +21,7 @@ class AlienInvasion:
         self.settings = Settings()
         self.stats = GameStats(self)
         self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height))
-
+        self.game_active = True
         self.ship = Ship(self)
 
         self.bullets = pygame.sprite.Group()
@@ -39,9 +39,10 @@ class AlienInvasion:
         """Start the main loop for the game."""
         while True:
             self.check_events._check_events()
-            self.ship.update()
-            self._update_alien()
-            self._update_bullet()
+            if self.game_active:
+                self.ship.update()
+                self._update_alien()
+                self._update_bullet()
             self._update_screen()
             self.clock.tick(60)
 
@@ -134,17 +135,17 @@ class AlienInvasion:
 
 
     def _ship_hit(self):
-        self.stats.ship_left -= 1
 
-        self.bullets.empty()
-        self.aliens.empty()
-
-        self._create_fleet()
-        self.ship.center_ship()
-
-        sleep(0.5)
-
-
+        if self.stats.ship_left >= 0:
+            self.stats.ship_left -= 1
+            self.bullets.empty()
+            self.aliens.empty()
+            self._create_fleet()
+            self.ship.center_ship()
+            sleep(0.5)
+        else: 
+            self.game_active = False
+            sys.exit()
 
 if __name__ == '__main__':
     ai = AlienInvasion()
