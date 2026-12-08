@@ -49,6 +49,7 @@ class CheckEvent:
     def _check_play_button(self, mouse_pos):
         button_clicked = self.ai_game.play_button.rect.collidepoint(mouse_pos)
         if button_clicked and not self.ai_game.game_active:
+            self.ai_game.settings.initialize_dynamic_settings()
             self.ai_game.game_active = True
             self.ai_game.stats.reset_stats()
 

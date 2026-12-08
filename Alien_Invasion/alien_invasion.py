@@ -79,6 +79,7 @@ class AlienInvasion:
 
         self._check_alien_bottom()
 
+
     def _update_bullet(self):
         self.bullets.update()
 
@@ -87,6 +88,7 @@ class AlienInvasion:
         )
 
         if not self.aliens:
+            self.settings.increase_speed()
             self.bullets.empty()
             self.settings.alien_speed += 0.5
             self._create_fleet()
