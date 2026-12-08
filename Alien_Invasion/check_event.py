@@ -52,6 +52,7 @@ class CheckEvent:
             self.ai_game.settings.initialize_dynamic_settings()
             self.ai_game.game_active = True
             self.ai_game.stats.reset_stats()
+            self.ai_game.sb.prep_score()
 
             #getting rid of any alien before restart
             self.ai_game.bullets.empty()

@@ -22,9 +22,10 @@ class AlienInvasion:
 
         self.settings = Settings()
         self.stats = GameStats(self)
-        self.sb = Scoreboard(self)
+
 
         self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height))
+        self.sb = Scoreboard(self)
         self.game_active = False
         self.ship = Ship(self)
 
@@ -61,7 +62,7 @@ class AlienInvasion:
         self.aliens.draw(self.screen) 
 
         self.sb.show_score()
-        
+
         if not self.game_active:
             self.play_button.draw_button()
 
@@ -91,6 +92,10 @@ class AlienInvasion:
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True
         )
+
+        if collisions:
+            self.stats.score += self.settings.alien_points
+            self.sb.prep_score()
 
         if not self.aliens:
             self.settings.increase_speed()
