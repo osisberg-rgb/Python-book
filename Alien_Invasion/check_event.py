@@ -27,11 +27,6 @@ class CheckEvent:
             if event.key == pygame.K_LEFT:
                 self.ship.movement_left = True
 
-            if event.key == pygame.K_UP:
-                self.ship.movement_up = True
-
-            if event.key == pygame.K_DOWN:
-                self.ship.movement_down = True
 
             if event.key == pygame.K_SPACE:
                 self.ai_game.fireBullet()
@@ -47,18 +42,24 @@ class CheckEvent:
             if event.key == pygame.K_LEFT:
                 self.ship.movement_left = False
 
-            #Up arrown 
-            if event.key == pygame.K_UP:
-                self.ship.movement_up = False
-
-            #Down arrow
-            if event.key == pygame.K_DOWN:
-                self.ship.movement_down = False
-
         elif event.type == pygame.MOUSEBUTTONDOWN:
             mouse_pos = pygame.mouse.get_pos()
             self._check_play_button(mouse_pos)
 
     def _check_play_button(self, mouse_pos):
-        if self.ai_game.play_button.rect.collidepoint(mouse_pos):
+        button_clicked = self.ai_game.play_button.rect.collidepoint(mouse_pos)
+        if button_clicked and not self.ai_game.game_active:
             self.ai_game.game_active = True
+            self.ai_game.stats.reset_stats()
+
+            #getting rid of any alien before restart
+            self.ai_game.bullets.empty()
+            self.ai_game.aliens.empty()
+
+            #making the new fleet
+            self.ai_game._create_fleet()
+            self.ship.center_ship()
+
+            #hiding
+            pygame.mouse.set_visible(False)
+
