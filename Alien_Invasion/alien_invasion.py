@@ -10,7 +10,7 @@ from bullet import Bullet
 from alien import Alien
 from button import Button
 from scoreboard import Scoreboard
-from puSpeedBoost import SpeedBoost
+from Alien_Invasion.PowerUps.speedBoost import SpeedBoost
 
 
 
@@ -104,6 +104,7 @@ class AlienInvasion:
             self.stats.score += self.settings.alien_points
             self.sb.prep_score()
             self.sb.check_high_score()
+
             self.newpowerUp(collisions)
 
 
@@ -189,11 +190,12 @@ class AlienInvasion:
                 self.powerUps.add(new_power_up)
 
     def powerUpCollision(self):
-        if pygame.sprite.spritecollideany(self.ship, self.powerUps):
-            for powerup in self.powerUps:
-                powerup.activate()
-                self.powerUps.remove(powerup)
+        collisions = pygame.sprite.spritecollide(
+            self.ship, self.powerUps, True
+        )
 
+        for powerup in collisions:
+            self.activate_speed_boost()
 if __name__ == '__main__':
     ai = AlienInvasion()
     ai.run_game()
