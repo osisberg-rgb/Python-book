@@ -8,7 +8,7 @@ class Settings:
         self.ship_limit = 3
 
 
-
+        self.power_up_Speed = 3
 
         self.fleet_drop_speed = 10
 
