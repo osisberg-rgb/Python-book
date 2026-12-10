@@ -53,6 +53,7 @@ class AlienInvasion:
                 self.ship.update()
                 self._update_alien()
                 self._update_bullet()
+                self.powerUpCollision()
             self._update_screen()
             self.clock.tick(60)
 
@@ -186,7 +187,12 @@ class AlienInvasion:
                 new_power_up.y = float(new_power_up.rect.y)
 
                 self.powerUps.add(new_power_up)
-    
+
+    def powerUpCollision(self):
+        if pygame.sprite.spritecollideany(self.ship, self.powerUps):
+            for powerup in self.powerUps:
+                powerup.activate()
+                self.powerUps.remove(powerup)
 
 if __name__ == '__main__':
     ai = AlienInvasion()

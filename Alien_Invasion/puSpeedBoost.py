@@ -19,8 +19,20 @@ class SpeedBoost(Sprite):
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
+        self.duration = 5000
+        self.start_time = pygame.time.get_ticks()
+
 
     def update(self):
         self.y += self.settings.power_up_speed
         self.rect.y = self.y
-    
+
+    def activate(self):
+        self.settings.ship_speed += 2
+
+        current_time = pygame.time.get_ticks()
+        if current_time - self.start_time >= self.duration:
+            self.deactivate
+
+    def deactivate(self):
+        self.settings.ship_speed -= 2
