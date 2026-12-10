@@ -10,6 +10,7 @@ from bullet import Bullet
 from alien import Alien
 from button import Button
 from scoreboard import Scoreboard
+from puSpeedBoost import SpeedBoost
 
 
 
@@ -32,6 +33,8 @@ class AlienInvasion:
         self.bullets = pygame.sprite.Group()
 
         self.aliens = pygame.sprite.Group()
+
+        self.powerUps = pygame.sprite.Group()
 
         self._create_fleet()
 
@@ -60,6 +63,7 @@ class AlienInvasion:
         self.screen.fill(self.settings.bg_color)
         self.ship.blitme()
         self.aliens.draw(self.screen) 
+        self.powerUps.draw(self.screen)
 
         self.sb.show_score()
 
@@ -83,11 +87,13 @@ class AlienInvasion:
         if pygame.sprite.spritecollideany(self.ship, self.aliens):
             self._ship_hit()
 
+
         self._check_alien_bottom()
 
 
     def _update_bullet(self):
         self.bullets.update()
+        self.powerUps.update()
 
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True
@@ -97,6 +103,8 @@ class AlienInvasion:
             self.stats.score += self.settings.alien_points
             self.sb.prep_score()
             self.sb.check_high_score()
+            self.newpowerUp(collisions)
+
 
         if not self.aliens:
             self.settings.increase_speed()
@@ -166,6 +174,19 @@ class AlienInvasion:
         else: 
             self.game_active = False
             pygame.mouse.set_visible(True)
+
+
+    def newpowerUp(self, collisions):
+        for aliens in collisions.values():
+            for alien in aliens:
+                new_power_up = SpeedBoost(self)
+                new_power_up.rect.center = alien.rect.center
+
+                new_power_up.x = float(new_power_up.rect.x)
+                new_power_up.y = float(new_power_up.rect.y)
+
+                self.powerUps.add(new_power_up)
+    
 
 if __name__ == '__main__':
     ai = AlienInvasion()
