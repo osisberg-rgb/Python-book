@@ -20,12 +20,24 @@ class PowerUp(Sprite):
         self.y = float(self.rect.y)
 
         self.duration = duration
-        self.start_time = pygame.time.get_ticks()
+        self.start_time = None
 
     def get_image(self, image):
         return pygame.image.load(image)
 
-    def timer(self):
-        if self.duration >= pygame.time.get_ticks() - self.start_time:
+    def update(self):
+        self.y += 1.5
+        self.rect.y = self.y
+    
+
+    def is_expired(self):
+        if self.start_time == None:
+            return False
+        
+        if self.duration <= pygame.time.get_ticks() - self.start_time:
             return True
-        return False
+        else:
+            return False
+
+    def start_timer(self):
+        self.start_time = pygame.time.get_ticks()
