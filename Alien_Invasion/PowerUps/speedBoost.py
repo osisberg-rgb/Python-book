@@ -1,4 +1,4 @@
-from powerUp import PowerUp
+from PowerUps.powerUp import PowerUp
 
 class SpeedBoost(PowerUp):
 
@@ -14,4 +14,5 @@ class SpeedBoost(PowerUp):
         self.settings.ship_speed *= 1.5
 
     def deactivate(self):
-        self.settings.ship_speed /= 1.5
+        self.settings.ship_speed = 2.5
+        

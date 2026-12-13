@@ -1,6 +1,5 @@
 import pygame
-from speedBoost import SpeedBoost
-
+from PowerUps.speedBoost import SpeedBoost
 
 class PowerUpManager():
 
@@ -57,3 +56,9 @@ class PowerUpManager():
             if power_up.is_expired():
                 power_up.deactivate()
                 self.active_power_ups.pop(power_up_type)
+
+    def reset(self):
+        self.power_ups.empty()
+        for power_up in list(self.active_power_ups.values()):
+            power_up.deactivate()
+        self.active_power_ups.clear()

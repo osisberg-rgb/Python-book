@@ -1,5 +1,4 @@
 import sys
-
 import pygame
 from time import sleep
 from settings import Settings
@@ -10,7 +9,8 @@ from bullet import Bullet
 from alien import Alien
 from button import Button
 from scoreboard import Scoreboard
-from Alien_Invasion.PowerUps.speedBoost import SpeedBoost
+from PowerUps.powerUpManager import PowerUpManager
+
 
 
 
@@ -34,7 +34,7 @@ class AlienInvasion:
 
         self.aliens = pygame.sprite.Group()
 
-        self.powerUps = pygame.sprite.Group()
+        self.power_up_manager = PowerUpManager(self)
 
         self._create_fleet()
 
@@ -50,10 +50,10 @@ class AlienInvasion:
         while True:
             self.check_events._check_events()
             if self.game_active:
+                self.power_up_manager.update()
                 self.ship.update()
                 self._update_alien()
                 self._update_bullet()
-                self.powerUpCollision()
             self._update_screen()
             self.clock.tick(60)
 
@@ -64,7 +64,7 @@ class AlienInvasion:
         self.screen.fill(self.settings.bg_color)
         self.ship.blitme()
         self.aliens.draw(self.screen) 
-        self.powerUps.draw(self.screen)
+        self.power_up_manager.draw()
 
         self.sb.show_score()
 
@@ -94,7 +94,6 @@ class AlienInvasion:
 
     def _update_bullet(self):
         self.bullets.update()
-        self.powerUps.update()
 
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True
@@ -104,8 +103,7 @@ class AlienInvasion:
             self.stats.score += self.settings.alien_points
             self.sb.prep_score()
             self.sb.check_high_score()
-
-            self.newpowerUp(collisions)
+            self.power_up_manager.spawn(collisions)
 
 
         if not self.aliens:
@@ -132,8 +130,6 @@ class AlienInvasion:
 
         alien = Alien(self)
         alien_witdth, alien_height = alien.rect.size
-
-
 
         current_x, current_y = alien_witdth, alien_height
         while current_y < (self.settings.screen_height - 3 * alien_height):
@@ -178,24 +174,6 @@ class AlienInvasion:
             pygame.mouse.set_visible(True)
 
 
-    def newpowerUp(self, collisions):
-        for aliens in collisions.values():
-            for alien in aliens:
-                new_power_up = SpeedBoost(self)
-                new_power_up.rect.center = alien.rect.center
-
-                new_power_up.x = float(new_power_up.rect.x)
-                new_power_up.y = float(new_power_up.rect.y)
-
-                self.powerUps.add(new_power_up)
-
-    def powerUpCollision(self):
-        collisions = pygame.sprite.spritecollide(
-            self.ship, self.powerUps, True
-        )
-
-        for powerup in collisions:
-            self.activate_speed_boost()
 if __name__ == '__main__':
     ai = AlienInvasion()
     ai.run_game()
