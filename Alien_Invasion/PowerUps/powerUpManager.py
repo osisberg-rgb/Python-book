@@ -15,9 +15,20 @@ class PowerUpManager():
 
     def update(self):
         self.power_ups.update()
+        self.draw()
         self._check_collisions()
         self._update_active()
-        
+        self._remove_off_screen()
+
+    def draw(self):
+        self.power_ups.draw(self.screen)
+
+    def _remove_off_screen(self):
+        for power_up in self.power_ups:
+            if power_up.rect.top >= self.settings.screen_height:
+                self.power_ups.remove(power_up)
+
+
     def spawn(self, collisions):
         for aliens in collisions.values():
             for alien in aliens:
