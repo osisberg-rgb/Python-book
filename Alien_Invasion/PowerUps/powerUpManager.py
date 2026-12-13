@@ -35,3 +35,9 @@ class PowerUpManager():
             collision.start_timer()
             self.active_power_ups[power_up_type] = collision
 
+    def _update_active(self):   
+        for power_up_type, power_up in list(self.active_power_ups.items()):
+            power_up.is_expired()
+            if power_up.is_expired():
+                power_up.deactivate()
+                self.active_power_ups.pop(power_up_type)
