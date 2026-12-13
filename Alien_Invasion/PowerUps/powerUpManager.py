@@ -13,6 +13,11 @@ class PowerUpManager():
         self.active_power_ups = {}
 
 
+    def update(self):
+        self.power_ups.update()
+        self._check_collisions()
+        self._update_active()
+        
     def spawn(self, collisions):
         for aliens in collisions.values():
             for alien in aliens:
