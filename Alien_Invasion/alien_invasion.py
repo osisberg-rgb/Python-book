@@ -1,7 +1,7 @@
 import sys
 import pygame
 from time import sleep
-from settings import Settings
+from Settings.settings import Settings
 from game_stats import GameStats
 from ship import Ship
 from check_event import CheckEvent
