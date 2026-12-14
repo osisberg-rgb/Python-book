@@ -7,7 +7,7 @@ class Bullet(Sprite):
 
         super().__init__()
         self.screen = ai_game.screen
-        self.settings = ai_game.settings
+        self.bullet_settings = ai_game.settings.bullet_settings
 
         self.image = pygame.image.load('Alien_Invasion/images/bullet.bmp')
         self.image = pygame.transform.scale(self.image, (10, 10))
@@ -21,14 +21,12 @@ class Bullet(Sprite):
 
         self.y = float(self.rect.y)
 
-        #Settings 
-        self.settings = ai_game.settings
 
     def blitme(self):
         self.screen.blit(self.image, self.rect)
 
     def update(self):
-        self.y -= 5
+        self.y -= self.bullet_settings.bullet_speed
         self.rect.y = self.y
 
     def is_off_screen(self):

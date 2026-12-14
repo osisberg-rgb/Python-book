@@ -14,9 +14,9 @@ class Alien(Sprite):
 
         self.rect.x = self.rect.width
         self.rect.y = self.rect.height
-        self.go_right = True
-        self.go_left = False
-        self.settings = ai_game.settings
+
+
+        self.alien_settings = ai_game.settings.alien_settings
 
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
@@ -27,6 +27,6 @@ class Alien(Sprite):
 
 
     def update(self):
-        self.x += self.settings.alien_speed * self.settings.fleet_direction
+        self.x += self.alien_settings.alien_speed * self.alien_settings.fleet_direction
         self.rect.x = self.x
     

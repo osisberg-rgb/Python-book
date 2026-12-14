@@ -22,10 +22,14 @@ class AlienInvasion:
         self.clock = pygame.time.Clock()
 
         self.settings = Settings()
+
+        self.screen_settings = self.settings.screen_settings
+        self.alien_settings = self.settings.alien_settings
+        self.bullet_settings = self.settings.bullet_settings
+
         self.stats = GameStats(self)
 
-
-        self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height))
+        self.screen = pygame.display.set_mode((self.screen_settings.screen_width, self.screen_settings.screen_height))
         self.sb = Scoreboard(self)
         self.game_active = False
         self.ship = Ship(self)
@@ -61,7 +65,7 @@ class AlienInvasion:
 
     def _update_screen(self):
         #BackGround color
-        self.screen.fill(self.settings.bg_color)
+        self.screen.fill(self.screen_settings.bg_color)
         self.ship.blitme()
         self.aliens.draw(self.screen) 
         self.power_up_manager.draw()
@@ -100,7 +104,7 @@ class AlienInvasion:
         )
 
         if collisions:
-            self.stats.score += self.settings.alien_points
+            self.stats.score += self.alien_settings.alien_points
             self.sb.prep_score()
             self.sb.check_high_score()
             self.power_up_manager.spawn(collisions)
@@ -109,12 +113,11 @@ class AlienInvasion:
         if not self.aliens:
             self.settings.increase_speed()
             self.bullets.empty()
-            self.settings.alien_speed += 0.5
             self._create_fleet()
 
 
     def fireBullet(self):
-        if len(self.bullets) < self.settings.bullets_allowed:
+        if len(self.bullets) < self.bullet_settings.bullets_allowed:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
 
@@ -132,8 +135,8 @@ class AlienInvasion:
         alien_witdth, alien_height = alien.rect.size
 
         current_x, current_y = alien_witdth, alien_height
-        while current_y < (self.settings.screen_height - 3 * alien_height):
-            while current_x < (self.settings.screen_width - 2 * alien_witdth):
+        while current_y < (self.screen_settings.screen_height - 3 * alien_height):
+            while current_x < (self.screen_settings.screen_width - 2 * alien_witdth):
                 self._create_alien(current_x, current_y)
                 current_x += 2 * alien_witdth
 
@@ -149,20 +152,20 @@ class AlienInvasion:
 
     def _change_fleet_direction(self):
         for alien in self.aliens.sprites():
-            alien.rect.y += self.settings.fleet_drop_speed
-        self.settings.fleet_direction *= -1
+            alien.rect.y += self.alien_settings.fleet_drop_speed
+        self.alien_settings.fleet_direction *= -1
 
 
     def _check_alien_bottom(self):
         for alien in self.aliens.sprites():
-            if alien.rect.bottom >= self.settings.screen_height:
+            if alien.rect.bottom >= self.screen_settings.screen_height:
                 self._ship_hit()
                 break
 
 
     def _ship_hit(self):
 
-        if self.stats.ship_left >= 0:
+        if self.stats.ship_left >= 1:
             self.stats.ship_left -= 1
             self.bullets.empty()
             self.aliens.empty()

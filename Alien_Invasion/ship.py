@@ -1,7 +1,6 @@
 import pygame
 
 
-from bullet import Bullet
 
 class Ship:
 
@@ -32,10 +31,10 @@ class Ship:
 
     def update(self):
         if self.movement_right == True and self.x < self.screen_rect.right - self.rect.width:
-            self.x += self.settings.get_ship_speed()
+            self.x += self.ship_settings.get_ship_speed()
 
         if self.movement_left == True and self.x > self.screen_rect.left:
-            self.x -= self.settings.get_ship_speed()
+            self.x -= self.ship_settings.get_ship_speed()
 
         self.rect.x = self.x
         self.rect.y = self.y

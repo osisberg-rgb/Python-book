@@ -4,7 +4,7 @@ import json
 class GameStats:
 
     def __init__(self, ai_game):
-        self.settings = ai_game.settings
+        self.ship_settings = ai_game.settings.ship_settings
         self.reset_stats()
         self.score = 0 
         path = Path('high_score.json')
