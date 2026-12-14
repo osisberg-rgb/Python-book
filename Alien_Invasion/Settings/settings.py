@@ -21,15 +21,13 @@ class Settings:
 
     def initialize_dynamic_settings(self):
         #Alien settings
-        self.alien_settings.alien_speed
-        self.alien_settings.fleet_drop_speed
-        self.alien_settings.alien_points
+        self.alien_settings.reset()
 
         #Ship settings
-        self.ship_settings.ship_speed
+        self.ship_settings.reset()
 
         #bullet settings
-        self.bullet_settings.bullet_speed
+        self.bullet_settings.reset()
 
 
     def increase_speed(self):
