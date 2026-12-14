@@ -3,6 +3,7 @@ from bullet_settings import Bullet_Settings
 from ship_settings import Ship_Settings
 from alien_settings import Alien_Settings
 from scale_settings import Scale_Settings
+from power_up_settings import Power_Up_Settings
 
 class Settings:
 
@@ -12,8 +13,8 @@ class Settings:
         self.ship_settings = Ship_Settings()
         self.alien_settings = Alien_Settings()
         self.scale_settings = Scale_Settings()
+        self.power_up_settings = Power_Up_Settings()
 
-        self.power_up_speed = 3
 
         self.initialize_dynamic_settings()
 
