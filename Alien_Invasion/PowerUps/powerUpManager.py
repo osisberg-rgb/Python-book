@@ -6,15 +6,14 @@ class PowerUpManager():
     def __init__(self, ai_game):
         self.game = ai_game
         self.ship = self.game.ship
-        self.screen = self.game.screen
-        self.settings = self.game.settings
+        self.screen = ai_game.screen
+        self.screen_settings = ai_game.settings.screen_settings
         self.power_ups = pygame.sprite.Group()
         self.active_power_ups = {}
 
 
     def update(self):
         self.power_ups.update()
-        self.draw()
         self._check_collisions()
         self._update_active()
         self._remove_off_screen()
@@ -24,7 +23,7 @@ class PowerUpManager():
 
     def _remove_off_screen(self):
         for power_up in self.power_ups:
-            if power_up.rect.top >= self.settings.screen_height:
+            if power_up.rect.top >= self.screen_settings.screen_height:
                 self.power_ups.remove(power_up)
 
 
@@ -40,19 +39,22 @@ class PowerUpManager():
                 self.power_ups.add(new_power_up)
 
     def _check_collisions(self):
-        collisions = pygame.sprite.spritecollide(self.ship, self.power_ups, True)
+        collisions = pygame.sprite.spritecollide(
+            self.ship, self.power_ups, True
+        )
 
         for collision in collisions:
             power_up_type = type(collision)
+
             if power_up_type in self.active_power_ups:
                 self.active_power_ups[power_up_type].start_timer()
-            collision.activate()
-            collision.start_timer()
-            self.active_power_ups[power_up_type] = collision
+            else:
+                collision.activate()
+                collision.start_timer()
+                self.active_power_ups[power_up_type] = collision
 
     def _update_active(self):   
         for power_up_type, power_up in list(self.active_power_ups.items()):
-            power_up.is_expired()
             if power_up.is_expired():
                 power_up.deactivate()
                 self.active_power_ups.pop(power_up_type)

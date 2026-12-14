@@ -1,9 +1,9 @@
-from screen_settings import Screen_Settings
-from bullet_settings import Bullet_Settings
-from ship_settings import Ship_Settings
-from alien_settings import Alien_Settings
-from scale_settings import Scale_Settings
-from power_up_settings import Power_Up_Settings
+from Settings.screen_settings import Screen_Settings
+from Settings.bullet_settings import Bullet_Settings
+from Settings.ship_settings import Ship_Settings
+from Settings.alien_settings import Alien_Settings
+from Settings.scale_settings import Scale_Settings
+from Settings.power_up_settings import Power_Up_Settings
 
 class Settings:
 

@@ -15,7 +15,7 @@ class GameStats:
             self.high_score = 0
 
     def reset_stats(self):
-        self.ship_left = self.settings.ship_limit
+        self.ship_left = self.ship_settings.ship_limit
 
 
 
