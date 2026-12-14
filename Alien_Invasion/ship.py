@@ -14,7 +14,7 @@ class Ship:
         self.rect = self.image.get_rect()
 
         #Settings 
-        self.settings = ai_game.settings
+        self.ship_settings = ai_game.settings.ship_settings
 
         self.rect.midbottom = self.screen_rect.midbottom
 
@@ -24,25 +24,18 @@ class Ship:
 
         self.movement_right = False
         self.movement_left = False
-        self.movement_down = False
-        self.movement_up = False
+
 
     def blitme(self):
         self.screen.blit(self.image, self.rect)
 
 
     def update(self):
-        if self.movement_right == True and self.x < 1140:
-            self.x += self.settings.ship_speed
+        if self.movement_right == True and self.x < self.screen_rect.right - self.rect.width:
+            self.x += self.settings.get_ship_speed()
 
-        if self.movement_left == True and self.x > 0:
-            self.x -= self.settings.ship_speed
-
-        if self.movement_up == True and self.y > 500:
-            self.y -= self.settings.ship_speed
-
-        if self.movement_down == True and self.y <= 740:
-            self.y += self.settings.ship_speed
+        if self.movement_left == True and self.x > self.screen_rect.left:
+            self.x -= self.settings.get_ship_speed()
 
         self.rect.x = self.x
         self.rect.y = self.y

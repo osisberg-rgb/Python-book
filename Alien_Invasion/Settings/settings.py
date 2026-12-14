@@ -16,8 +16,6 @@ class Settings:
         self.power_up_settings = Power_Up_Settings()
 
 
-        self.initialize_dynamic_settings()
-
 
     def initialize_dynamic_settings(self):
         #Alien settings
