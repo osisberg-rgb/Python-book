@@ -9,7 +9,7 @@ class FleetPattern():
 
         alien = Alien(self.game)
 
-        self.alien_witdth, self.alien_height = self.alien.rect.size
+        self.alien_witdth, self.alien_height = alien.rect.size
 
     def generate(self):
         raise NotImplementedError("Subclasses must implement generate()")
