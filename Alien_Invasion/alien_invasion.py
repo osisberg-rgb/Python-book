@@ -6,7 +6,7 @@ from game_stats import GameStats
 from ship import Ship
 from check_event import CheckEvent
 from bullet import Bullet
-from alien import Alien
+from Alien.alien import Alien
 from button import Button
 from scoreboard import Scoreboard
 from PowerUps.powerUpManager import PowerUpManager
