@@ -11,6 +11,7 @@ from button import Button
 from scoreboard import Scoreboard
 from PowerUps.powerUpManager import PowerUpManager
 from Alien.alien_manager import Alien_Manager
+from Alien.fleet_manager import Fleet_Manager
 
 
 
@@ -39,9 +40,9 @@ class AlienInvasion:
 
         self.power_up_manager = PowerUpManager(self)
         self.alien_manager = Alien_Manager(self)
+        self.fleet_manager = Fleet_Manager(self)
 
-        self._create_fleet()
-
+        self.fleet_manager.create_fleet()
         self.check_events = CheckEvent(self)
 
         pygame.display.set_caption("Alien invasion")
@@ -104,28 +105,13 @@ class AlienInvasion:
         if not self.alien_manager.aliens:
             self.settings.increase_speed()
             self.bullets.empty()
-            self._create_fleet()
+            self.fleet_manager.create_fleet()
 
 
     def fireBullet(self):
         if len(self.bullets) < self.bullet_settings.bullets_allowed:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
-
-
-    def _create_fleet(self):
-
-        alien = Alien(self)
-        alien_witdth, alien_height = alien.rect.size
-
-        current_x, current_y = alien_witdth, alien_height
-        while current_y < (self.screen_settings.screen_height - 3 * alien_height):
-            while current_x < (self.screen_settings.screen_width - 2 * alien_witdth):
-                self.alien_manager.create_alien(current_x, current_y)
-                current_x += 2 * alien_witdth
-
-            current_x = alien_witdth
-            current_y += 2 * alien_height
 
 
 
@@ -135,7 +121,7 @@ class AlienInvasion:
             self.stats.ship_left -= 1
             self.bullets.empty()
             self.alien_manager.reset()
-            self._create_fleet()
+            self.fleet_manager.create_fleet()
             self.ship.center_ship()
             sleep(0.5)
         else: 

@@ -61,7 +61,7 @@ class CheckEvent:
             self.ai_game.alien_manager.reset()
 
             #making the new fleet
-            self.ai_game._create_fleet()
+            self.ai_game.fleet_manager.create_fleet()
             self.ship.center_ship()
 
             #hiding
