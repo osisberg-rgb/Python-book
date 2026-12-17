@@ -1,5 +1,6 @@
 from .alien_manager import Alien_Manager
 from .alien import Alien
+from .FleetPatterns import standard_pattern
 
 class Fleet_Manager():
 
