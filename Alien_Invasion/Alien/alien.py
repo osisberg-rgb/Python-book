@@ -8,7 +8,7 @@ class Alien(Sprite):
         super().__init__()
         self.screen = ai_game.screen
 
-        self.image = pygame.image.load('Alien_Invasion/images/alienship.bmp')
+        self.image = pygame.image.load('Alien/Alien_images/alienship.bmp')
         self.image = pygame.transform.scale(self.image, (60,60))
         self.rect = self.image.get_rect()
 

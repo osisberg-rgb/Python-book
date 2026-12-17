@@ -9,7 +9,7 @@ class Bullet(Sprite):
         self.screen = ai_game.screen
         self.bullet_settings = ai_game.settings.bullet_settings
 
-        self.image = pygame.image.load('Alien_Invasion/images/bullet.bmp')
+        self.image = pygame.image.load('images/bullet.bmp')
         self.image = pygame.transform.scale(self.image, (10, 10))
 
 

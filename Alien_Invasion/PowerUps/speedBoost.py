@@ -5,7 +5,7 @@ class SpeedBoost(PowerUp):
     def __init__(self, ai_game):
         super().__init__(
             ai_game,
-            "Alien_Invasion/images/speedboost.bmp", 
+            "images/speedboost.bmp", 
             5000
         )
 

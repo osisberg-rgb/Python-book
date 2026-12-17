@@ -58,7 +58,7 @@ class CheckEvent:
 
             #getting rid of any alien before restart
             self.ai_game.bullets.empty()
-            self.ai_game.aliens.empty()
+            self.ai_game.alien_manager.reset()
 
             #making the new fleet
             self.ai_game._create_fleet()

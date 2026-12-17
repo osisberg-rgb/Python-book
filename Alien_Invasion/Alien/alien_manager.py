@@ -1,12 +1,13 @@
-from alien import Alien
+from Alien.alien import Alien
 import pygame
-from Settings.settings import Settings
+
 
 class Alien_Manager():
 
     def __init__(self, ai_game):
         self.game = ai_game
         self.settings = ai_game.settings
+        self.ship = ai_game.ship
         self.aliens = pygame.sprite.Group()
         self.alien_settings = self.settings.alien_settings
         self.screen_settings = ai_game.settings.screen_settings
@@ -14,14 +15,14 @@ class Alien_Manager():
 
     
     def update(self):
-        self._check_fleet_edges()
+        self.check_fleet_edges()
         self.aliens.update()
 
         if pygame.sprite.spritecollideany(self.game.ship, self.aliens):
             return self.game._ship_hit()
 
 
-        self._check_alien_bottom()
+        self.check_alien_bottom()
 
 
     def draw(self):
@@ -45,7 +46,7 @@ class Alien_Manager():
     def check_fleet_edges(self):
         for alien in self.aliens.sprites():
             if alien.check_edges():
-                self._change_fleet_direction()
+                self.change_fleet_direction()
                 break
 
     def change_fleet_direction(self):
