@@ -2,6 +2,7 @@ import pygame
 import random
 from PowerUps.speedBoost import SpeedBoost
 from PowerUps.extraHeart import ExtraHeart
+from PowerUps.extraBullet import ExtraBullet
 
 class PowerUpManager():
 
@@ -11,7 +12,7 @@ class PowerUpManager():
         self.screen = ai_game.screen
         self.screen_settings = ai_game.settings.screen_settings
         self.power_ups = pygame.sprite.Group()
-        self.power_up_types = [SpeedBoost, ExtraHeart]
+        self.power_up_types = [SpeedBoost, ExtraHeart, ExtraBullet]
         self.active_power_ups = {}
         self.ship_left = ai_game.settings.ship_settings
 

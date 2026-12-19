@@ -112,10 +112,12 @@ class AlienInvasion:
 
 
     def fireBullet(self):
-        if len(self.bullets) < self.bullet_settings.bullets_allowed:
-            new_bullet = Bullet(self)
-            self.bullets.add(new_bullet)
-
+        if len(self.bullets) + self.bullet_settings.bullets_per_shot <= self.bullet_settings.bullets_allowed:
+            for i in range(self.bullet_settings.bullets_per_shot):
+                new_bullet = Bullet(self)
+                offset = (i - (self.bullet_settings.bullets_per_shot - 1) / 2) * 20
+                new_bullet.rect.x += int(offset)
+                self.bullets.add(new_bullet)
 
 
     def _ship_hit(self):
