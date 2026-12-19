@@ -13,6 +13,7 @@ class PowerUpManager():
         self.power_ups = pygame.sprite.Group()
         self.power_up_types = [SpeedBoost, ExtraHeart]
         self.active_power_ups = {}
+        self.ship_left = ai_game.settings.ship_settings
 
 
     def update(self):
@@ -49,6 +50,11 @@ class PowerUpManager():
 
         for collision in collisions:
             power_up_type = type(collision)
+
+            if collision.duration == 0:
+                collision.activate()
+                print(self.ship_left.ship_limit)
+                continue
 
             if power_up_type in self.active_power_ups:
                 self.active_power_ups[power_up_type].start_timer()

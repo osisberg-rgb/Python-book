@@ -12,6 +12,7 @@ from scoreboard import Scoreboard
 from PowerUps.powerUpManager import PowerUpManager
 from Alien.alien_manager import Alien_Manager
 from Alien.fleet_manager import Fleet_Manager
+from lives import Lives
 
 
 
@@ -48,6 +49,7 @@ class AlienInvasion:
         pygame.display.set_caption("Alien invasion")
 
         self.play_button = Button(self, "Play")
+        self.lives_shown = Lives(self)
 
 
     def run_game(self):
@@ -72,9 +74,10 @@ class AlienInvasion:
         self.power_up_manager.draw()
 
         self.sb.show_score()
-
+        self.lives_shown.draw()
         if not self.game_active:
             self.play_button.draw_button()
+
 
         for bullet in self.bullets.sprites():
             if bullet.is_off_screen():

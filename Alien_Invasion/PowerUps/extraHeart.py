@@ -8,10 +8,15 @@ class ExtraHeart(PowerUp):
             "images/extraHeart.bmp", 
             0
         )
+        self.stats = ai_game.stats
 
 
     def activate(self):
-        self.settings.ship_settings.ship_limit += 1
+        if self.stats.ship_left == 3:
+            pass
+        else: 
+            self.stats.ship_left += 1
+        
 
     def deactivate(self):
         pass 
