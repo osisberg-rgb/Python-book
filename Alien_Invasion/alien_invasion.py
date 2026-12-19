@@ -120,6 +120,7 @@ class AlienInvasion:
         if self.stats.ship_left >= 1:
             self.stats.ship_left -= 1
             self.bullets.empty()
+            self.power_up_manager.reset()
             self.alien_manager.reset()
             self.fleet_manager.create_fleet()
             self.ship.center_ship()

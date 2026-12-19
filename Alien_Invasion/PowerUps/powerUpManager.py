@@ -1,5 +1,7 @@
 import pygame
+import random
 from PowerUps.speedBoost import SpeedBoost
+from PowerUps.extraHeart import ExtraHeart
 
 class PowerUpManager():
 
@@ -9,6 +11,7 @@ class PowerUpManager():
         self.screen = ai_game.screen
         self.screen_settings = ai_game.settings.screen_settings
         self.power_ups = pygame.sprite.Group()
+        self.power_up_types = [SpeedBoost, ExtraHeart]
         self.active_power_ups = {}
 
 
@@ -30,7 +33,8 @@ class PowerUpManager():
     def spawn(self, collisions):
         for aliens in collisions.values():
             for alien in aliens:
-                new_power_up = SpeedBoost(self.game)
+                new_power_up = random.choice(self.power_up_types)(self.game)
+
                 new_power_up.rect.center = alien.rect.center
 
                 new_power_up.x = float(new_power_up.rect.x)
