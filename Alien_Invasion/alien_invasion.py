@@ -74,6 +74,7 @@ class AlienInvasion:
         self.power_up_manager.draw()
 
         self.sb.show_score()
+        self.sb.show_level()
         self.lives_shown.draw()
         if not self.game_active:
             self.play_button.draw_button()
@@ -107,6 +108,8 @@ class AlienInvasion:
 
         if not self.alien_manager.aliens:
             self.settings.increase_speed()
+            self.stats.increase_level()
+            self.sb.prep_level()
             self.bullets.empty()
             self.fleet_manager.create_fleet()
 
