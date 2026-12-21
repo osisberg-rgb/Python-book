@@ -12,7 +12,7 @@ class PowerUpManager():
         self.screen = ai_game.screen
         self.screen_settings = ai_game.settings.screen_settings
         self.power_ups = pygame.sprite.Group()
-        self.power_up_types = [SpeedBoost, ExtraHeart, ExtraBullet]
+        self.power_up_types = [SpeedBoost, SpeedBoost, ExtraHeart, ExtraBullet, ExtraBullet]
         self.active_power_ups = {}
         self.ship_left = ai_game.settings.ship_settings
 
@@ -35,14 +35,18 @@ class PowerUpManager():
     def spawn(self, collisions):
         for aliens in collisions.values():
             for alien in aliens:
-                new_power_up = random.choice(self.power_up_types)(self.game)
+                num = random.randint(1, 6)
+                if num == 1:
+                    new_power_up = random.choice(self.power_up_types)(self.game)
 
-                new_power_up.rect.center = alien.rect.center
+                    new_power_up.rect.center = alien.rect.center
 
-                new_power_up.x = float(new_power_up.rect.x)
-                new_power_up.y = float(new_power_up.rect.y)
+                    new_power_up.x = float(new_power_up.rect.x)
+                    new_power_up.y = float(new_power_up.rect.y)
 
-                self.power_ups.add(new_power_up)
+                    self.power_ups.add(new_power_up)
+                else:
+                    break
 
     def _check_collisions(self):
         collisions = pygame.sprite.spritecollide(

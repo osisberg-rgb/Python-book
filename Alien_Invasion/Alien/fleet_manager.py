@@ -1,6 +1,7 @@
 from .alien_manager import Alien_Manager
 from .alien import Alien
 from .FleetPatterns.standard_pattern import Standard_Pattern
+from .FleetPatterns.triangle_pattern import Triangle_Pattern
 
 class Fleet_Manager():
 
@@ -10,7 +11,8 @@ class Fleet_Manager():
         self.settings = ai_game.settings
         self.screen_settings = self.settings.screen_settings
         self.standard_pattern = Standard_Pattern(self.game)
+        self.triangle_pattern = Triangle_Pattern(self.game)
 
 
     def create_fleet(self):
-        self.standard_pattern.generate()
+        self.triangle_pattern.generate()
