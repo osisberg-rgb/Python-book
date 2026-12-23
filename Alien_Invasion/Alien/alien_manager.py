@@ -1,5 +1,8 @@
 from Alien.alien import Alien
 import pygame
+import random
+from Alien.alien_types.basic_alien import Basic_alien
+from Alien.alien_types.medium_alien import Medium_alien
 
 
 class Alien_Manager():
@@ -37,7 +40,8 @@ class Alien_Manager():
         return len(self.aliens) == 0
 
     def create_alien(self, x_postion, y_position):
-        new_alien = Alien(self.game)
+        alien_type = random.choice([Basic_alien, Medium_alien])
+        new_alien = alien_type(self.game)
         new_alien.x = x_postion
         new_alien.rect.x = x_postion
         new_alien.rect.y = y_position

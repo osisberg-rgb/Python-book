@@ -96,15 +96,28 @@ class AlienInvasion:
         self.bullets.update()
 
         collisions = pygame.sprite.groupcollide(
-            self.bullets, self.alien_manager.aliens, True, True
+            self.bullets, self.alien_manager.aliens, True, False
         )
 
-        if collisions:
-            self.stats.score += self.alien_settings.alien_points
+        destroyed_aliens = {}
+
+        for bullet, aliens in collisions.items():
+            for alien in aliens:
+                if alien.is_dead():
+                    continue
+
+                alien.take_damage()
+
+                if alien.is_dead():
+                    alien.kill()
+                    self.stats.score += alien.points
+
+                    destroyed_aliens.setdefault(bullet, []).append(alien)
+
+        if destroyed_aliens:
             self.sb.prep_score()
             self.sb.check_high_score()
-            self.power_up_manager.spawn(collisions)
-
+            self.power_up_manager.spawn(destroyed_aliens)
 
         if not self.alien_manager.aliens:
             self.settings.increase_speed()
