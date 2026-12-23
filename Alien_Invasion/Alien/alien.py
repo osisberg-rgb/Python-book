@@ -43,5 +43,7 @@ class Alien(Sprite):
 
     def is_dead(self):
         if self.health == 0:
-            True
+            return True
+        else:
+            return False
         
