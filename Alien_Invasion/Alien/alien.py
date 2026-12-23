@@ -37,6 +37,8 @@ class Alien(Sprite):
 
     def take_damage(self):
         self.health -= 1
+        if not self.is_dead():
+            self.update_image()
 
     def update_image(self):
         pass
