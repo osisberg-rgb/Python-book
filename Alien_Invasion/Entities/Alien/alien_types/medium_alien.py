@@ -1,14 +1,14 @@
 import pygame
-from Alien.alien import Alien
+from Entities.Alien.alien import Alien
 
 
-class Heavy_alien(Alien):
+class Medium_alien(Alien):
 
 
     def __init__(self, ai_game):
         super().__init__(
             ai_game,
-            3,
+            2,
             "Alien/Alien_images/Green_Ship/shipGreen.bmp",
             50
         )

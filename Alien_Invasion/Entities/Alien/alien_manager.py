@@ -1,8 +1,8 @@
-from Alien.alien import Alien
+from Entities.Alien.alien import Alien
 import pygame
 import random
-from Alien.alien_types.basic_alien import Basic_alien
-from Alien.alien_types.medium_alien import Medium_alien
+from Entities.Alien.alien_types.basic_alien import Basic_alien
+from Entities.Alien.alien_types.medium_alien import Medium_alien
 
 
 class Alien_Manager():
@@ -62,5 +62,5 @@ class Alien_Manager():
     def check_alien_bottom(self):
         for alien in self.aliens.sprites():
             if alien.rect.bottom >= self.screen_settings.screen_height:
-                self.game._ship_hit()
+                self.game.ship_manager._ship_hit()
                 break

@@ -1,21 +1,18 @@
-import sys
 import pygame
 from time import sleep
 from Settings.settings import Settings
 from game_stats import GameStats
-from ship import Ship
+from Entities.Ship.ship import Ship
 from check_event import CheckEvent
-from Bullet.bullet import Bullet
-from Alien.alien import Alien
 from button import Button
 from scoreboard import Scoreboard
 from PowerUps.powerUpManager import PowerUpManager
-from Alien.alien_manager import Alien_Manager
-from Alien.fleet_manager import Fleet_Manager
+from Entities.Alien.alien_manager import Alien_Manager
+from Entities.Alien.fleet_manager import Fleet_Manager
 from lives import Lives
 from Settings.background import BackGround
-from Bullet.bullet_manager import Bullet_Manager
-
+from Entities.Bullet.bullet_manager import Bullet_Manager
+from Entities.Ship.ship_manager import Ship_Manager
 
 
 class AlienInvasion: 
@@ -45,6 +42,7 @@ class AlienInvasion:
         self.alien_manager = Alien_Manager(self)
         self.fleet_manager = Fleet_Manager(self)
         self.bullet_manager = Bullet_Manager(self)
+        self.ship_manager = Ship_Manager(self)
 
         self.fleet_manager.create_fleet()
         self.check_events = CheckEvent(self)
@@ -62,7 +60,7 @@ class AlienInvasion:
             if self.game_active:
                 self.background.update()
                 self.power_up_manager.update()
-                self.ship.update()
+                self.ship_manager.update()
                 self.alien_manager.update()
                 self.bullet_manager.update()
             self._update_screen()
@@ -75,7 +73,7 @@ class AlienInvasion:
         #BackGround color
         self.screen.blit(self.screen_settings.bg_image, (0, 0))
         self.background.draw()
-        self.ship.blitme()
+        self.ship_manager.draw()
         self.alien_manager.draw() 
         self.power_up_manager.draw()
 
@@ -89,21 +87,6 @@ class AlienInvasion:
         #Make the most recently drawn screen visible
         pygame.display.flip()
 
-
-
-    def _ship_hit(self):
-
-        if self.stats.ship_left >= 1:
-            self.stats.ship_left -= 1
-            self.bullet_manager.reset()
-            self.power_up_manager.reset()
-            self.alien_manager.reset()
-            self.fleet_manager.create_fleet()
-            self.ship.center_ship()
-            sleep(0.5)
-        else: 
-            self.game_active = False
-            pygame.mouse.set_visible(True)
 
 
 if __name__ == '__main__':

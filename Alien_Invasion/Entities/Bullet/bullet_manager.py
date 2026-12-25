@@ -1,5 +1,5 @@
 import pygame
-from Bullet.bullet import Bullet
+from Entities.Bullet.bullet import Bullet
 class Bullet_Manager():
 
     def __init__(self, ai_game):

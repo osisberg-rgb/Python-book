@@ -9,8 +9,9 @@ class Bullet(Sprite):
         self.screen = ai_game.screen
         self.bullet_settings = ai_game.settings.bullet_settings
 
-        self.image = pygame.image.load('images/bullet.bmp')
-        self.image = pygame.transform.scale(self.image, (10, 10))
+        self.image = pygame.image.load('Bullet/bullet_images/bullet.bmp')
+        self.image = pygame.transform.rotate(self.image, 90)
+        self.image = pygame.transform.scale(self.image, (60, 60))
 
 
         self.screen_rect = ai_game.screen.get_rect()

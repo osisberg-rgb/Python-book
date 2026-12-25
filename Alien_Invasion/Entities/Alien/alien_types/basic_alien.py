@@ -1,4 +1,4 @@
-from Alien.alien import Alien
+from Entities.Alien.alien import Alien
 
 
 class Basic_alien(Alien):
