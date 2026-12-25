@@ -3,13 +3,14 @@ from pygame.sprite import Sprite
 
 class Bullet(Sprite):
 
-    def __init__(self, ai_game):
+    def __init__(self, ai_game, image):
 
         super().__init__()
         self.screen = ai_game.screen
         self.bullet_settings = ai_game.settings.bullet_settings
 
-        self.image = pygame.image.load('Entities/Bullet/bullet_images/bullet.bmp')
+        #'Entities/Bullet/bullet_images/bullet.bmp'
+        self.image = pygame.image.load(image)
         self.image = pygame.transform.rotate(self.image, 90)
         self.image = pygame.transform.scale(self.image, (60, 60))
 
@@ -18,17 +19,13 @@ class Bullet(Sprite):
 
         self.rect = self.image.get_rect()
 
-        self.rect.midbottom = ai_game.ship.rect.midtop
-
-        self.y = float(self.rect.y)
 
 
     def blitme(self):
         self.screen.blit(self.image, self.rect)
 
     def update(self):
-        self.y -= self.bullet_settings.bullet_speed
-        self.rect.y = self.y
+        pass
 
     def is_off_screen(self):
         return self.rect.bottom <= 0

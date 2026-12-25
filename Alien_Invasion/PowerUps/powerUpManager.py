@@ -55,7 +55,7 @@ class PowerUpManager():
 
         for collision in collisions:
             power_up_type = type(collision)
-
+            self.game.sound_manager.play("power_up")
             if collision.duration == 0:
                 collision.activate()
                 print(self.ship_left.ship_limit)
