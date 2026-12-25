@@ -12,7 +12,7 @@ class Ship_Manager():
         self.fleet_manager = ai_game.fleet_manager
         self.ship = ai_game.ship
 
-    def _ship_hit(self):
+    def ship_hit(self):
 
         if self.stats.ship_left >= 1:
             self.stats.ship_left -= 1

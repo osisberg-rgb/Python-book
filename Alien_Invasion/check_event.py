@@ -30,6 +30,7 @@ class CheckEvent:
 
 
             if event.key == pygame.K_SPACE:
+                self.ai_game.sound_manager.play("shoot")
                 self.ai_game.bullet_manager.fireBullet()
 
         #Relizing the keys
@@ -56,7 +57,7 @@ class CheckEvent:
             self.ai_game.game_active = True
             self.ai_game.stats.reset_stats()
             self.ai_game.sb.prep_score()
-
+            self.ai_game.sound_manager.start_music()
             #getting rid of any alien before restart
             self.ai_game.bullet_manager.reset()
             self.ai_game.alien_manager.reset()

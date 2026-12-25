@@ -22,7 +22,7 @@ class Alien_Manager():
         self.aliens.update()
 
         if pygame.sprite.spritecollideany(self.game.ship, self.aliens):
-            return self.game._ship_hit()
+            return self.game.ship_manager.ship_hit()
 
 
         self.check_alien_bottom()
@@ -62,5 +62,5 @@ class Alien_Manager():
     def check_alien_bottom(self):
         for alien in self.aliens.sprites():
             if alien.rect.bottom >= self.screen_settings.screen_height:
-                self.game.ship_manager._ship_hit()
+                self.game.ship_manager.ship_hit()
                 break
