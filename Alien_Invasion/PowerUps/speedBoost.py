@@ -11,7 +11,7 @@ class SpeedBoost(PowerUp):
 
 
     def activate(self):
-        self.settings.ship_settings.multiply_speed(1.5)
+        self.settings.ship_settings.multiply_speed(5.5)
 
     def deactivate(self):
         self.settings.ship_settings.multiply_speed(1 / 1.5)

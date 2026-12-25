@@ -13,7 +13,7 @@ from PowerUps.powerUpManager import PowerUpManager
 from Alien.alien_manager import Alien_Manager
 from Alien.fleet_manager import Fleet_Manager
 from lives import Lives
-
+from Settings.background import BackGround
 
 
 
@@ -36,6 +36,7 @@ class AlienInvasion:
         self.sb = Scoreboard(self)
         self.game_active = False
         self.ship = Ship(self)
+        self.background = BackGround(self)
 
         self.bullets = pygame.sprite.Group()
 
@@ -57,6 +58,7 @@ class AlienInvasion:
         while True:
             self.check_events._check_events()
             if self.game_active:
+                self.background.update()
                 self.power_up_manager.update()
                 self.ship.update()
                 self.alien_manager.update()
@@ -67,8 +69,10 @@ class AlienInvasion:
 
 
     def _update_screen(self):
+
         #BackGround color
-        self.screen.fill(self.screen_settings.bg_color)
+        self.screen.blit(self.screen_settings.bg_image, (0, 0))
+        self.background.draw()
         self.ship.blitme()
         self.alien_manager.draw() 
         self.power_up_manager.draw()

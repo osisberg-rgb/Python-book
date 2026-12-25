@@ -6,7 +6,7 @@ class Ship_Settings():
 
     def reset(self):
         self.ship_limit = 3
-        self.ship_speed = 2.5
+        self.ship_speed = 3.5
 
     def get_ship_speed(self):
         return self.ship_speed
