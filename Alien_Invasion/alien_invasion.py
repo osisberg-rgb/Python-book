@@ -5,7 +5,7 @@ from Settings.settings import Settings
 from game_stats import GameStats
 from ship import Ship
 from check_event import CheckEvent
-from bullet import Bullet
+from Bullet.bullet import Bullet
 from Alien.alien import Alien
 from button import Button
 from scoreboard import Scoreboard
@@ -14,6 +14,7 @@ from Alien.alien_manager import Alien_Manager
 from Alien.fleet_manager import Fleet_Manager
 from lives import Lives
 from Settings.background import BackGround
+from Bullet.bullet_manager import Bullet_Manager
 
 
 
@@ -43,6 +44,7 @@ class AlienInvasion:
         self.power_up_manager = PowerUpManager(self)
         self.alien_manager = Alien_Manager(self)
         self.fleet_manager = Fleet_Manager(self)
+        self.bullet_manager = Bullet_Manager(self)
 
         self.fleet_manager.create_fleet()
         self.check_events = CheckEvent(self)
@@ -62,7 +64,7 @@ class AlienInvasion:
                 self.power_up_manager.update()
                 self.ship.update()
                 self.alien_manager.update()
-                self._update_bullet()
+                self.bullet_manager.update()
             self._update_screen()
             self.clock.tick(60)
 
@@ -83,68 +85,17 @@ class AlienInvasion:
         if not self.game_active:
             self.play_button.draw_button()
 
-
-        for bullet in self.bullets.sprites():
-            if bullet.is_off_screen():
-                self.bullets.remove(bullet)
-            else:
-                bullet.blitme()
-
+        self.bullet_manager.draw()
         #Make the most recently drawn screen visible
         pygame.display.flip()
 
-
-
-
-    def _update_bullet(self):
-        self.bullets.update()
-
-        collisions = pygame.sprite.groupcollide(
-            self.bullets, self.alien_manager.aliens, True, False
-        )
-
-        destroyed_aliens = {}
-
-        for bullet, aliens in collisions.items():
-            for alien in aliens:
-                if alien.is_dead():
-                    continue
-
-                alien.take_damage()
-
-                if alien.is_dead():
-                    alien.kill()
-                    self.stats.score += alien.points
-
-                    destroyed_aliens.setdefault(bullet, []).append(alien)
-
-        if destroyed_aliens:
-            self.sb.prep_score()
-            self.sb.check_high_score()
-            self.power_up_manager.spawn(destroyed_aliens)
-
-        if not self.alien_manager.aliens:
-            self.settings.increase_speed()
-            self.stats.increase_level()
-            self.sb.prep_level()
-            self.bullets.empty()
-            self.fleet_manager.create_fleet()
-
-
-    def fireBullet(self):
-        if len(self.bullets) + self.bullet_settings.bullets_per_shot <= self.bullet_settings.bullets_allowed:
-            for i in range(self.bullet_settings.bullets_per_shot):
-                new_bullet = Bullet(self)
-                offset = (i - (self.bullet_settings.bullets_per_shot - 1) / 2) * 20
-                new_bullet.rect.x += int(offset)
-                self.bullets.add(new_bullet)
 
 
     def _ship_hit(self):
 
         if self.stats.ship_left >= 1:
             self.stats.ship_left -= 1
-            self.bullets.empty()
+            self.bullet_manager.reset()
             self.power_up_manager.reset()
             self.alien_manager.reset()
             self.fleet_manager.create_fleet()

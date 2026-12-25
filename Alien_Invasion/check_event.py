@@ -7,6 +7,7 @@ class CheckEvent:
     def __init__(self, ai_game):
         self.ai_game = ai_game
         self.ship = ai_game.ship
+        
 
 
     def _check_events(self):
@@ -29,7 +30,7 @@ class CheckEvent:
 
 
             if event.key == pygame.K_SPACE:
-                self.ai_game.fireBullet()
+                self.ai_game.bullet_manager.fireBullet()
 
         #Relizing the keys
         elif event.type == pygame.KEYUP:
@@ -57,7 +58,7 @@ class CheckEvent:
             self.ai_game.sb.prep_score()
 
             #getting rid of any alien before restart
-            self.ai_game.bullets.empty()
+            self.ai_game.bullet_manager.reset()
             self.ai_game.alien_manager.reset()
 
             #making the new fleet
