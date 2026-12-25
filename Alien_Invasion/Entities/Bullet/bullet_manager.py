@@ -18,14 +18,14 @@ class Bullet_Manager():
         self.fleet_manager = ai_game.fleet_manager
 
         self.last_alien_shot = pygame.time.get_ticks()
-        self.alien_fire_interval = 1500
+        self.alien_fire_interval = 3000
 
     def update(self):
         self.bullets.update()
         self.alien_bullets.update()
         self._check_alien_shooting()
-
         self.bullet_collision()
+        self.alien_bullet_collision()
         self.next_level()
         self._remove_off_screen()
 
@@ -56,6 +56,17 @@ class Bullet_Manager():
             self.sb.prep_score()
             self.sb.check_high_score()
             self.power_up_manager.spawn(destroyed_aliens)
+
+
+
+    def alien_bullet_collision(self):
+        collisions = pygame.sprite.spritecollide(
+            self.game.ship, self.alien_bullets, True
+        )
+
+        if collisions:
+            self.game.ship_manager.ship_hit()
+
 
 
     def next_level(self):

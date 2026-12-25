@@ -1,3 +1,4 @@
+import pygame
 from Entities.Bullet.bullet import Bullet
 
 class Alien_Bullet(Bullet):
@@ -6,7 +7,8 @@ class Alien_Bullet(Bullet):
         super().__init__(
             ai_game, 
             'Entities/Bullet/bullet_images/alien_bullet.bmp')
-
+        
+        self.image = pygame.transform.rotate(self.image, 180)
         
         self.rect.midtop = alien.rect.midbottom
 
