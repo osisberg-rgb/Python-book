@@ -1,18 +1,18 @@
 import pygame
-from time import sleep
 from Settings.settings import Settings
 from game_stats import GameStats
 from Entities.Ship.ship import Ship
 from check_event import CheckEvent
-from button import Button
-from scoreboard import Scoreboard
+from UI.button import Button
+from UI.scoreboard import Scoreboard
 from PowerUps.powerUpManager import PowerUpManager
 from Entities.Alien.alien_manager import Alien_Manager
 from Entities.Alien.fleet_manager import Fleet_Manager
-from lives import Lives
+from UI.lives import Lives
 from Settings.background import BackGround
 from Entities.Bullet.bullet_manager import Bullet_Manager
 from Entities.Ship.ship_manager import Ship_Manager
+from UI.ui_manager import UI_Manager
 
 
 class AlienInvasion: 
@@ -37,20 +37,21 @@ class AlienInvasion:
         self.background = BackGround(self)
 
         self.bullets = pygame.sprite.Group()
-
-        self.power_up_manager = PowerUpManager(self)
-        self.alien_manager = Alien_Manager(self)
-        self.fleet_manager = Fleet_Manager(self)
-        self.bullet_manager = Bullet_Manager(self)
-        self.ship_manager = Ship_Manager(self)
-
-        self.fleet_manager.create_fleet()
         self.check_events = CheckEvent(self)
 
         pygame.display.set_caption("Alien invasion")
 
         self.play_button = Button(self, "Play")
         self.lives_shown = Lives(self)
+
+        self.power_up_manager = PowerUpManager(self)
+        self.alien_manager = Alien_Manager(self)
+        self.fleet_manager = Fleet_Manager(self)
+        self.bullet_manager = Bullet_Manager(self)
+        self.ship_manager = Ship_Manager(self)
+        self.ui_manager = UI_Manager(self)
+
+        self.fleet_manager.create_fleet()
 
 
     def run_game(self):
@@ -71,18 +72,11 @@ class AlienInvasion:
     def _update_screen(self):
 
         #BackGround color
-        self.screen.blit(self.screen_settings.bg_image, (0, 0))
         self.background.draw()
         self.ship_manager.draw()
         self.alien_manager.draw() 
         self.power_up_manager.draw()
-
-        self.sb.show_score()
-        self.sb.show_level()
-        self.lives_shown.draw()
-        if not self.game_active:
-            self.play_button.draw_button()
-
+        self.ui_manager.draw()
         self.bullet_manager.draw()
         #Make the most recently drawn screen visible
         pygame.display.flip()

@@ -8,6 +8,6 @@ class Basic_alien(Alien):
         super().__init__(
             ai_game,
             1,
-            "Alien/Alien_images/Yellow_Ship/shipYellow.bmp",
+            "Entities/Alien/Alien_images/Yellow_Ship/shipYellow.bmp",
             20
         )

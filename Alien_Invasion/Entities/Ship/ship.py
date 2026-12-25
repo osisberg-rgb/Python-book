@@ -8,7 +8,7 @@ class Ship:
         self.screen = ai_game.screen
         self.screen_rect = ai_game.screen.get_rect()
 
-        self.image = pygame.image.load('Ship/ship_images/spaceship.bmp')
+        self.image = pygame.image.load('Entities/Ship/ship_images/spaceship.bmp')
         self.image = pygame.transform.scale(self.image, (60, 60))
         self.rect = self.image.get_rect()
 
