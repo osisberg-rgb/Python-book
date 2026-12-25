@@ -17,9 +17,21 @@ class Bullet_Manager():
         self.stats = ai_game.stats
         self.fleet_manager = ai_game.fleet_manager
 
+        self.last_alien_shot = pygame.time.get_ticks()
+        self.alien_fire_interval = 1500
+
     def update(self):
         self.bullets.update()
+        self.alien_bullets.update()
+        self._check_alien_shooting()
 
+        self.bullet_collision()
+        self.next_level()
+        self._remove_off_screen()
+
+
+
+    def bullet_collision(self):
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.alien_manager.aliens, True, False
         )
@@ -45,17 +57,20 @@ class Bullet_Manager():
             self.sb.check_high_score()
             self.power_up_manager.spawn(destroyed_aliens)
 
+
+    def next_level(self):
         if not self.alien_manager.aliens:
             self.settings.increase_speed()
             self.stats.increase_level()
             self.sb.prep_level()
-            self.bullets.empty()
+            self.reset()
             self.fleet_manager.create_fleet()
 
-        self._remove_off_screen()
 
     def draw(self):
         for bullet in self.bullets.sprites():
+            bullet.blitme()
+        for bullet in self.alien_bullets.sprites():
             bullet.blitme()
 
     def fireBullet(self):
@@ -68,10 +83,17 @@ class Bullet_Manager():
 
 
     def fire_alien_bullet(self, alien):
-        pygame.time.get_ticks()
-        random.choice(self.alien_manager.aliens.sprites())
         new_bullet = Alien_Bullet(self.game, alien)
         self.alien_bullets.add(new_bullet)
+
+    def _check_alien_shooting(self):
+        current_time = pygame.time.get_ticks()
+
+        if current_time - self.last_alien_shot >= self.alien_fire_interval:
+            if self.alien_manager.aliens:
+                alien = random.choice(self.alien_manager.aliens.sprites())
+                self.fire_alien_bullet(alien)
+                self.last_alien_shot = current_time
 
 
     def _remove_off_screen(self):
@@ -79,5 +101,10 @@ class Bullet_Manager():
             if bullet.is_off_screen():
                 self.bullets.remove(bullet)
 
+        for bullet in self.alien_bullets.sprites():
+            if bullet.is_off_screen():
+                self.alien_bullets.remove(bullet)
+
     def reset(self):
         self.bullets.empty()
+        self.alien_bullets.empty()
