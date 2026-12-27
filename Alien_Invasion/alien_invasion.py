@@ -12,6 +12,7 @@ from UI.lives import Lives
 from Settings.background import BackGround
 from Entities.Bullet.bullet_manager import Bullet_Manager
 from Entities.Ship.ship_manager import Ship_Manager
+from Entities.Alien.Bosses.boss_manager import Boss_Manager
 from UI.ui_manager import UI_Manager
 from Audio.sound_manager import Sound_Manager
 
@@ -57,6 +58,7 @@ class AlienInvasion:
         self.ship_manager = Ship_Manager(self)
         self.ui_manager = UI_Manager(self)
         self.sound_manager = Sound_Manager(self)
+        self.boss_manager = Boss_Manager(self)
 
         self.fleet_manager.create_fleet()
 
@@ -68,6 +70,7 @@ class AlienInvasion:
             if self.game_active:
                 self.background.update()
                 self.power_up_manager.update()
+                self.boss_manager.update()
                 self.ship_manager.update()
                 self.alien_manager.update()
                 self.bullet_manager.update()
@@ -86,6 +89,7 @@ class AlienInvasion:
         self.power_up_manager.draw()
         self.ui_manager.draw()
         self.bullet_manager.draw()
+        self.boss_manager.draw()
         #Make the most recently drawn screen visible
         pygame.display.flip()
 

@@ -16,6 +16,7 @@ class Bullet_Manager():
         self.settings = ai_game.settings
         self.stats = ai_game.stats
         self.fleet_manager = ai_game.fleet_manager
+        self.boss_mangager = ai_game.boss_manager
 
         self.last_alien_shot = pygame.time.get_ticks()
         self.alien_fire_interval = 3000

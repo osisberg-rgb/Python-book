@@ -64,6 +64,7 @@ class CheckEvent:
             self.ai_game.stats.reset_stats()
             self.ai_game.sb.prep_score()
             self.ai_game.sound_manager.start_music()
+            self.ai_game.boss_manager.reset()
             #getting rid of any alien before restart
             self.ai_game.bullet_manager.reset()
             self.ai_game.alien_manager.reset()
