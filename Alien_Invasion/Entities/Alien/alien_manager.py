@@ -1,8 +1,8 @@
 from Entities.Alien.alien import Alien
 import pygame
 import random
-from Entities.Alien.alien_types.basic_alien import Basic_alien
-from Entities.Alien.alien_types.medium_alien import Medium_alien
+from Entities.Alien.Normal_Alien.alien_types.basic_alien import Basic_alien
+from Entities.Alien.Normal_Alien.alien_types.medium_alien import Medium_alien
 
 
 class Alien_Manager():

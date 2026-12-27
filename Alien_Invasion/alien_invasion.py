@@ -7,7 +7,7 @@ from UI.button import Button
 from UI.scoreboard import Scoreboard
 from PowerUps.powerUpManager import PowerUpManager
 from Entities.Alien.alien_manager import Alien_Manager
-from Entities.Alien.fleet_manager import Fleet_Manager
+from Entities.Alien.Normal_Alien.fleet_manager import Fleet_Manager
 from UI.lives import Lives
 from Settings.background import BackGround
 from Entities.Bullet.bullet_manager import Bullet_Manager

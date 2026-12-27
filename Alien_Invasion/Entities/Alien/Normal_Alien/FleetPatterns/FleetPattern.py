@@ -1,4 +1,4 @@
-from Entities.Alien.alien_types.basic_alien import Basic_alien
+from Entities.Alien.Normal_Alien.alien_types.basic_alien import Basic_alien
 
 class FleetPattern():
 
