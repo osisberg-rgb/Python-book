@@ -14,7 +14,7 @@ class Inverse_Triangle_Pattern(FleetPattern):
         current_y = self.alien_height
         spacing = 2 * self.alien_witdth
 
-        for row in range(5):
+        for row in range(4):
             aliens_in_row = 2 * -row + 9
 
             row_width = (aliens_in_row - 1) * spacing + self.alien_witdth

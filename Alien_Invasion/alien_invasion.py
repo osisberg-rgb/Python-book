@@ -15,6 +15,7 @@ from Entities.Ship.ship_manager import Ship_Manager
 from Entities.Alien.Bosses.boss_manager import Boss_Manager
 from UI.ui_manager import UI_Manager
 from Audio.sound_manager import Sound_Manager
+from Levels.level_manager import Level_manager
 
 class AlienInvasion: 
     """Overall class to manage game assets and behavior"""
@@ -54,11 +55,12 @@ class AlienInvasion:
         self.power_up_manager = PowerUpManager(self)
         self.alien_manager = Alien_Manager(self)
         self.fleet_manager = Fleet_Manager(self)
+        self.boss_manager = Boss_Manager(self)
         self.bullet_manager = Bullet_Manager(self)
         self.ship_manager = Ship_Manager(self)
         self.ui_manager = UI_Manager(self)
         self.sound_manager = Sound_Manager(self)
-        self.boss_manager = Boss_Manager(self)
+        self.level_manager = Level_manager(self)
 
         self.fleet_manager.create_fleet()
 
@@ -74,10 +76,10 @@ class AlienInvasion:
                 self.ship_manager.update()
                 self.alien_manager.update()
                 self.bullet_manager.update()
+                self.level_manager.update()
             self._update_screen()
             self.clock.tick(60)
-        z
-
+    
 
 
     def _update_screen(self):

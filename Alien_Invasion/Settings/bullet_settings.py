@@ -7,6 +7,6 @@ class Bullet_Settings():
         self.reset()
 
     def reset(self):
-        self.bullet_speed = 3.0
-        self.bullets_allowed = 5
+        self.bullet_speed = 10.0
+        self.bullets_allowed = 20
         self.bullets_per_shot = 1

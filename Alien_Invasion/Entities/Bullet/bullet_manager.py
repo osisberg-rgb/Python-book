@@ -16,7 +16,8 @@ class Bullet_Manager():
         self.settings = ai_game.settings
         self.stats = ai_game.stats
         self.fleet_manager = ai_game.fleet_manager
-        self.boss_mangager = ai_game.boss_manager
+        self.boss_manager = ai_game.boss_manager
+
 
         self.last_alien_shot = pygame.time.get_ticks()
         self.alien_fire_interval = 3000
@@ -25,14 +26,14 @@ class Bullet_Manager():
         self.bullets.update()
         self.alien_bullets.update()
         self._check_alien_shooting()
-        self.bullet_collision()
+        self.bullet_alien_collision()
         self.alien_bullet_collision()
-        self.next_level()
+        self.bullet_boss_collision()
         self._remove_off_screen()
 
 
 
-    def bullet_collision(self):
+    def bullet_alien_collision(self):
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.alien_manager.aliens, True, False
         )
@@ -52,6 +53,7 @@ class Bullet_Manager():
 
                     destroyed_aliens.setdefault(bullet, []).append(alien)
 
+
         if destroyed_aliens:
             self.game.sound_manager.play("alien_hit_sound")
             self.sb.prep_score()
@@ -59,6 +61,29 @@ class Bullet_Manager():
             self.power_up_manager.spawn(destroyed_aliens)
 
 
+
+    def bullet_boss_collision(self):
+        if not self.boss_manager.is_active():
+            return
+
+        boss = self.boss_manager.boss
+
+        if boss.is_dead():
+            return
+
+        collisions = pygame.sprite.spritecollide(
+            boss, self.bullets, True
+        )
+
+        for bullet in collisions:
+            boss.take_damage()
+
+            if boss.is_dead():
+                self.stats.score += boss.points
+                self.game.sound_manager.play("alien_hit_sound")
+                self.sb.prep_score()
+                self.sb.check_high_score()
+                break
 
     def alien_bullet_collision(self):
         collisions = pygame.sprite.spritecollide(
@@ -69,14 +94,6 @@ class Bullet_Manager():
             self.game.ship_manager.ship_hit()
 
 
-
-    def next_level(self):
-        if not self.alien_manager.aliens:
-            self.settings.increase_speed()
-            self.stats.increase_level()
-            self.sb.prep_level()
-            self.reset()
-            self.fleet_manager.create_fleet()
 
 
     def draw(self):

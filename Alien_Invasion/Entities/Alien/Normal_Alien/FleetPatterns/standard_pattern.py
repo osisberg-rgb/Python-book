@@ -13,7 +13,7 @@ class Standard_Pattern(FleetPattern):
     def generate(self):
         current_x, current_y = self.alien_witdth, self.alien_height
         while current_y < (self.screen_settings.screen_height - 3 * self.alien_height):
-            while current_x < (self.screen_settings.screen_width - 2 * self.alien_witdth):
+            while current_x < (self.screen_settings.screen_width - 5 * self.alien_witdth):
                 self.alien_manager.create_alien(current_x, current_y)
                 current_x += 2 * self.alien_witdth
 

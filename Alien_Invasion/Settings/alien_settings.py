@@ -2,7 +2,7 @@
 class Alien_Settings():
 
     def __init__(self):
-        self.fleet_drop_speed = 40
+        self.fleet_drop_speed = 15
         self.reset()
 
 
