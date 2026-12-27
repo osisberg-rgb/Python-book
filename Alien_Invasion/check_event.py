@@ -22,6 +22,10 @@ class CheckEvent:
     def key_movement(self, event):
         #Pressing keys down
         if event.type == pygame.KEYDOWN:
+
+            if event.key == pygame.K_q:
+                sys.exit()
+
             if event.key == pygame.K_RIGHT:
                 self.ship.movement_right = True
 
@@ -32,6 +36,8 @@ class CheckEvent:
             if event.key == pygame.K_SPACE:
                 self.ai_game.sound_manager.play("shoot")
                 self.ai_game.bullet_manager.fireBullet()
+
+
 
         #Relizing the keys
         elif event.type == pygame.KEYUP:

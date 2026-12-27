@@ -9,7 +9,7 @@ class Alien(Sprite):
         self.screen = ai_game.screen
 
         self.image = pygame.image.load(image)
-        self.image = pygame.transform.scale(self.image, (60,60))
+        self.image = pygame.transform.scale(self.image, (90,90))
         self.rect = self.image.get_rect()
 
         self.rect.x = self.rect.width

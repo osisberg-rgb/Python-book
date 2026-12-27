@@ -30,7 +30,13 @@ class AlienInvasion:
 
         self.stats = GameStats(self)
 
-        self.screen = pygame.display.set_mode((self.screen_settings.screen_width, self.screen_settings.screen_height))
+        self.screen = pygame.display.set_mode(
+            (
+                self.screen_settings.screen_width,
+                self.screen_settings.screen_height
+            ),
+            pygame.FULLSCREEN
+        )
         self.sb = Scoreboard(self)
         self.game_active = False
         self.ship = Ship(self)

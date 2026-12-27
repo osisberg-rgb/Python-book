@@ -9,15 +9,15 @@ class Medium_alien(Alien):
         super().__init__(
             ai_game,
             2,
-            "Entities/Alien/Alien_images/Green_Ship/shipGreen.bmp",
+            "Entities/Alien/Alien_images/Green_Ship/green_intact.bmp",
             50
         )
 
     def update_image(self):
         if self.health == 1:
             self.image = pygame.image.load(
-                "Entities/Alien/Alien_images/Green_Ship/shipGreen_damage2.bmp"
+                "Entities/Alien/Alien_images/Green_Ship/green_critical.bmp"
             )
-        self.image = pygame.transform.scale(self.image, (60, 60))
+        self.image = pygame.transform.scale(self.image, (90, 90))
             
         
