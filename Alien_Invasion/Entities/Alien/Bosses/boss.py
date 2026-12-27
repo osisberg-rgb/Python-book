@@ -21,8 +21,19 @@ class Boss(Alien):
         self.point = points
         self.speed = 0
 
+        self.rect.midtop = self.screen.get_rect().midtop
+        self.x = float(self.rect.x)
+        self.y = float(self.rect.y)
+
+        self.direction = 1
+
+
+
     def update(self):
-        pass
+        if self.check_edges():
+            self.direction *= -1
+        self.x += self.speed * self.direction
+        self.rect.x = self.x
 
 
     def take_damage(self):
