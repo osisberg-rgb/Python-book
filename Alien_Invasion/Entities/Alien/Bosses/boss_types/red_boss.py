@@ -11,7 +11,8 @@ class Red_Boss(Boss):
                           "Entities/Alien/Bosses/Boss_images/Red_images/red_boss_3.bmp",
                           "Entities/Alien/Bosses/Boss_images/Red_images/red_boss_4.bmp",
                           "Entities/Alien/Bosses/Boss_images/Red_images/red_boss_5.bmp"], 
-                         2000)
+                         2000,
+                         10)
         self.spawn_interval = 6000
         self.enemies_per_spawn = 4
         self.speed = 4

@@ -6,7 +6,9 @@ class Alien_Bullet(Bullet):
     def __init__(self, ai_game, alien):
         super().__init__(
             ai_game, 
-            'Entities/Bullet/bullet_images/alien_bullet.bmp')
+            'Entities/Bullet/bullet_images/alien_bullet.bmp',
+            (60,60), 
+            90)
         
         self.image = pygame.transform.rotate(self.image, 180)
         

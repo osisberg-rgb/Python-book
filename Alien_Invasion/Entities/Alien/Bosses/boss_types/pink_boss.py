@@ -11,8 +11,10 @@ class Pink_Boss(Boss):
                           "Entities/Alien/Bosses/Boss_images/Pink_images/pink_boss_3.bmp",
                           "Entities/Alien/Bosses/Boss_images/Pink_images/pink_boss_4.bmp",
                           "Entities/Alien/Bosses/Boss_images/Pink_images/pink_boss_5.bmp"], 
-                         1500)
+                         1500,
+                         5)
         self.spawn_interval = 8000
         self.enemies_per_spawn = 4
         self.speed = 3
+        
         

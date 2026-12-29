@@ -11,7 +11,8 @@ class Green_Boss(Boss):
                           "Entities/Alien/Bosses/Boss_images/Green_images/green_boss_3.bmp",
                           "Entities/Alien/Bosses/Boss_images/Green_images/green_boss_4.bmp",
                           "Entities/Alien/Bosses/Boss_images/Green_images/green_boss_5.bmp"], 
-                         1000)
+                         1000,
+                         3)
         self.spawn_interval = 8000
         self.enemies_per_spawn = 3
         self.speed = 2

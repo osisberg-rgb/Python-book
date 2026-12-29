@@ -7,8 +7,8 @@ class Boss_Health_bar():
         self.screen = ai_game.screen
         self.boss_manager = ai_game.boss_manager
 
-        self.width = 200
-        self.height = 12
+        self.width = 400
+        self.height = 16
         self.background_color = (60, 60, 60)
 
     def draw(self):

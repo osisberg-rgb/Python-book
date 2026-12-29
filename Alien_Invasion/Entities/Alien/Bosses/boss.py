@@ -3,16 +3,17 @@ from Entities.Alien.alien import Alien
 
 class Boss(Alien):
 
-    def __init__(self, ai_game, health, images, points):
+    def __init__(self, ai_game, health, images, points, bullets):
         super().__init__(ai_game, health, images[0], points)
         self.game = ai_game
         self.max_health = health
         self.health = health
+        self.bullets = bullets
         
         self.images = []
         for image_path in images:
             image = pygame.image.load(image_path)
-            image = pygame.transform.scale(image, (256, 256))
+            image = pygame.transform.scale(image, (512, 512))
             self.images.append(image)
 
         self.image = self.images[0]
@@ -22,7 +23,7 @@ class Boss(Alien):
         self.speed = 1
 
         self.rect.midtop = self.screen.get_rect().midtop
-        self.rect.y += 40
+        self.rect.y += 80
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 

@@ -3,7 +3,7 @@ from pygame.sprite import Sprite
 
 class Bullet(Sprite):
 
-    def __init__(self, ai_game, image):
+    def __init__(self, ai_game, image, size, rotation):
 
         super().__init__()
         self.screen = ai_game.screen
@@ -11,8 +11,8 @@ class Bullet(Sprite):
 
         #'Entities/Bullet/bullet_images/bullet.bmp'
         self.image = pygame.image.load(image)
-        self.image = pygame.transform.rotate(self.image, 90)
-        self.image = pygame.transform.scale(self.image, (60, 60))
+        self.image = pygame.transform.rotate(self.image, rotation)
+        self.image = pygame.transform.scale(self.image, size)
 
 
         self.screen_rect = ai_game.screen.get_rect()
