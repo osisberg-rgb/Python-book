@@ -19,9 +19,10 @@ class Boss(Alien):
         self.rect = self.image.get_rect()
 
         self.point = points
-        self.speed = 0
+        self.speed = 1
 
         self.rect.midtop = self.screen.get_rect().midtop
+        self.rect.y += 40
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 

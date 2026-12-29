@@ -39,9 +39,9 @@ class Alien_Manager():
 
     def is_empty(self):
         return len(self.aliens) == 0
-
+#, Medium_alien, Heavy_alien
     def create_alien(self, x_postion, y_position):
-        alien_type = random.choice([Basic_alien, Medium_alien, Heavy_alien])
+        alien_type = random.choice([Basic_alien])
         new_alien = alien_type(self.game)
         new_alien.x = x_postion
         new_alien.rect.x = x_postion
