@@ -16,7 +16,9 @@ class Boss_Bullet(Bullet):
         
         self.rect.midtop = boss.rect.midbottom
 
+        self.x = float(self.rect.x)
         self.y = float(self.rect.y)
+
 
     def update(self):
         self.x += self.velocity_x

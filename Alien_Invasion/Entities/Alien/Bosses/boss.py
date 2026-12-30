@@ -9,11 +9,11 @@ class Boss(Alien):
         self.max_health = health
         self.health = health
         self.bullets = bullets
-        
+
         self.images = []
         for image_path in images:
             image = pygame.image.load(image_path)
-            image = pygame.transform.scale(image, (512, 512))
+            image = pygame.transform.scale(image, (256, 256))
             self.images.append(image)
 
         self.image = self.images[0]
@@ -28,6 +28,8 @@ class Boss(Alien):
         self.y = float(self.rect.y)
 
         self.direction = 1
+        self.last_attack = pygame.time.get_ticks()
+        self.attack_interval = 3000
 
 
 
@@ -37,6 +39,19 @@ class Boss(Alien):
         self.x += self.speed * self.direction
         self.rect.x = self.x
 
+        if not self.is_dead() and self._check_attack_timer():
+            self.attack()
+
+
+    def _check_attack_timer(self):
+        current_time = pygame.time.get_ticks()
+
+        if current_time - self.last_attack >= self.attack_interval:
+            self.last_attack = current_time
+            return True
+
+        return False
+        
 
     def take_damage(self):
         self.health -= 3
